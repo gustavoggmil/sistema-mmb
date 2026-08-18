@@ -6,6 +6,11 @@ on:
     paths:
       - 'android-alerta-critico/**'
       - '.github/workflows/build-mmb-alerta.yml'
+  pull_request:
+    branches: [ gh-pages ]
+    paths:
+      - 'android-alerta-critico/**'
+      - '.github/workflows/build-mmb-alerta.yml'
   workflow_dispatch:
 
 permissions:
@@ -47,7 +52,7 @@ jobs:
           if-no-files-found: error
 
       - name: Report build result
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
