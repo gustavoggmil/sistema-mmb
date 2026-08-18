@@ -1,0 +1,1 @@
+Trigger Android build for MMB Alerta Critico v2.0 diagnostic APK.
