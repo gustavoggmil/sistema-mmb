@@ -8,6 +8,10 @@ on:
       - '.github/workflows/build-mmb-alerta.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,3 +45,13 @@ jobs:
           name: MMB-Alerta-Critico-v2.0-debug
           path: android-alerta-critico/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Report build result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "MMB APK BUILD ${{ github.run_id }} - ${{ job.status }}" \
+            --body "run_id=${{ github.run_id }}\ncommit=${{ github.sha }}\nstatus=${{ job.status }}\nartifact=MMB-Alerta-Critico-v2.0-debug"
